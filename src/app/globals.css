@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Educational Design System - Warm, approachable, but premium */
+    --background: 45 30% 97%;
+    --foreground: 25 25% 12%;
+    --surface: 0 0% 100%;
+    --surface-elevated: 45 30% 99%;
+    --border: 35 20% 85%;
+    --border-hover: 35 20% 78%;
+    --primary: 220 85% 52%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 220 85% 62%;
+    --secondary: 35 25% 92%;
+    --secondary-foreground: 25 25% 18%;
+    --accent: 320 75% 55%;
+    --accent-foreground: 0 0% 100%;
+    --success: 145 65% 42%;
+    --success-foreground: 0 0% 100%;
+    --success-glow: 145 65% 52%;
+    --warning: 38 95% 52%;
+    --warning-foreground: 25 25% 12%;
+    --muted: 35 20% 92%;
+    --muted-foreground: 25 15% 45%;
+    --card: 0 0% 100%;
+    --card-foreground: 25 25% 12%;
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Radius System - Rounded, friendly */
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+    --radius-2xl: 2rem;
+    --radius-3xl: 3rem;
+
+    /* Shadow System - Soft, layered */
+    --shadow-sm: 0 1px 3px 0 hsl(25 25% 12% / 0.06), 0 1px 2px -1px hsl(25 25% 12% / 0.06);
+    --shadow-md: 0 4px 8px -2px hsl(25 25% 12% / 0.08), 0 2px 4px -2px hsl(25 25% 12% / 0.06);
+    --shadow-lg: 0 12px 24px -4px hsl(25 25% 12% / 0.1), 0 4px 8px -4px hsl(25 25% 12% / 0.08);
+    --shadow-xl: 0 24px 48px -8px hsl(25 25% 12% / 0.12), 0 8px 16px -8px hsl(25 25% 12% / 0.08);
+    --shadow-glow: 0 0 40px hsl(220 85% 52% / 0.25);
+    --shadow-glow-lg: 0 0 60px hsl(220 85% 52% / 0.15), 0 0 30px hsl(320 75% 55% / 0.1);
+    --shadow-success: 0 0 40px hsl(145 65% 42% / 0.25);
+    --shadow-inner: inset 0 2px 4px 0 hsl(25 25% 12% / 0.05);
+  }
+
+  .dark {
+    --background: 25 20% 8%;
+    --foreground: 45 20% 95%;
+    --surface: 25 15% 10%;
+    --surface-elevated: 25 15% 12%;
+    --border: 25 15% 20%;
+    --border-hover: 25 15% 28%;
+    --primary: 220 85% 58%;
+    --primary-foreground: 25 20% 8%;
+    --primary-glow: 220 85% 68%;
+    --secondary: 25 15% 16%;
+    --secondary-foreground: 45 20% 85%;
+    --accent: 320 75% 60%;
+    --accent-foreground: 25 20% 8%;
+    --success: 145 60% 48%;
+    --success-foreground: 25 20% 8%;
+    --success-glow: 145 60% 58%;
+    --warning: 38 95% 58%;
+    --warning-foreground: 25 20% 8%;
+    --muted: 25 15% 18%;
+    --muted-foreground: 25 10% 55%;
+    --card: 25 15% 11%;
+    --card-foreground: 45 20% 92%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 45 20% 95%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+  }
+  ::selection {
+    @apply bg-primary/30 text-primary-foreground;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+  .animate-in { animation: fadeIn 0.5s ease-out forwards; }
+  .glass { @apply bg-surface/80 backdrop-blur-xl border border-border/50; }
+  .glass-elevated { @apply bg-surface-elevated/90 backdrop-blur-2xl border border-border/40 shadow-xl; }
+  .gradient-text { @apply bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent; }
+  .gradient-border {
+    position: relative;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    &:hover::before { opacity: 1; }
+  }
+  .grid-bg {
+    background-image: var(--grid-pattern);
+    background-size: var(--grid);
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-body-md font-medium transition-all duration-fast ease-out-expo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98];
+  }
+  .btn-primary { @apply btn bg-primary text-primary-foreground hover:shadow-glow hover:-translate-y-0.5 px-6 py-3; }
+  .btn-secondary { @apply btn bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-border px-6 py-3; }
+  .btn-success { @apply btn bg-success text-success-foreground hover:shadow-success hover:-translate-y-0.5 px-6 py-3; }
+  .btn-ghost { @apply btn bg-transparent hover:bg-secondary text-secondary-foreground px-4 py-2; }
+  .btn-outline { @apply btn border-2 border-primary text-primary hover:bg-primary/10 px-6 py-3; }
+  .input { @apply w-full bg-surface border border-border text-foreground placeholder:text-muted-foreground rounded-lg px-4 py-3 text-body-md transition-all duration-fast focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed; }
+  .label { @apply block text-body-sm font-medium text-foreground mb-1.5; }
+  .card { @apply glass rounded-2xl p-6 transition-all duration-normal hover:border-border-hover hover:shadow-lg; }
+  .card-elevated { @apply glass-elevated rounded-2xl p-6 transition-all duration-normal; }
+  .link { @apply text-primary hover:text-primary/80 underline-offset-2 hover:underline transition-colors duration-fast; }
+  .section { @apply py-20 lg:py-32 px-4 md:px-8 lg:px-16; }
+  .container-custom { @apply max-w-7xl mx-auto; }
+  .badge { @apply inline-flex items-center gap-1.5 px-3 py-1 text-caption font-medium rounded-full; }
+  .badge-primary { @apply badge bg-primary/10 text-primary; }
+  .badge-success { @apply badge bg-success/10 text-success; }
+  .badge-warning { @apply badge bg-warning/10 text-warning; }
+  .badge-accent { @apply badge bg-accent/10 text-accent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { @apply bg-background; }
+::-webkit-scrollbar-thumb { @apply bg-border-hover rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-border; }
+::-webkit-scrollbar-corner { @apply bg-background; }
+
+/* Progress bar styling */
+progress[value] { @apply appearance-none w-full h-2 bg-muted rounded-full overflow-hidden; }
+progress[value]::-webkit-progress-bar { @apply bg-muted; }
+progress[value]::-webkit-progress-value { @apply bg-gradient-to-r from-primary to-accent h-full rounded-full transition-all duration-500 ease-out-expo; }
+progress[value]::-moz-progress-bar { @apply bg-gradient-to-r from-primary to-accent h-full rounded-full; }
