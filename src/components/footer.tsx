@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion } from "framer-motion";
-import { Github, Twitter, Discord, Linkedin, Mail, Youtube, BookOpen, GraduationCap, Briefcase, Heart } from "lucide-react";
+import { Github, Twitter, MessageCircle, Linkedin, Mail, Youtube, BookOpen, GraduationCap, Briefcase, Heart } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function Footer() {
@@ -42,7 +42,7 @@ export function Footer() {
   const socialLinks = [
     { icon: Github, href: "https://github.com/Getsuga01", label: "GitHub" },
     { icon: Twitter, href: "https://twitter.com/getsuga01", label: "Twitter" },
-    { icon: Discord, href: "https://discord.gg/example", label: "Discord" },
+    { icon: MessageCircle, href: "https://discord.gg/example", label: "Discord" },
     { icon: Linkedin, href: "https://linkedin.com/in/getsuga01", label: "LinkedIn" },
     { icon: Youtube, href: "https://youtube.com/@getsuga01", label: "YouTube" },
     { icon: Mail, href: "mailto:hello@nexus-learn.dev", label: "Email" },

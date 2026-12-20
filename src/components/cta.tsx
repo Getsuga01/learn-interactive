@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Github, Twitter, Discord, Sparkles } from "lucide-react";
+import { ArrowRight, Github, Twitter, MessageCircle, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -84,7 +84,7 @@ export function CTA() {
                   <Twitter className="h-5 w-5" />
                 </a>
                 <a href="#" className="flex items-center gap-1.5 hover:text-primary transition-colors" aria-label="Discord">
-                  <Discord className="h-5 w-5" />
+                  <MessageCircle className="h-5 w-5" />
                 </a>
               </motion.div>
             </div>

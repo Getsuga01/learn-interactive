@@ -14,6 +14,7 @@ model User {
   username      String?   @unique
   image         String?
   bio           String?   @db.Text
+  password      String?   @db.Text
   emailVerified DateTime?
   role          Role      @default(STUDENT)
   xp            Int       @default(0)
@@ -23,14 +24,16 @@ model User {
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
-  accounts      Account[]
-  sessions      Session[]
-  enrollments   Enrollment[]
-  progress      LessonProgress[]
-  achievements  UserAchievement[]
-  quizAttempts  QuizAttempt[]
-  notes         Note[]
-  bookmarks     Bookmark[]
+  accounts              Account[]
+  sessions              Session[]
+  enrollments           Enrollment[]
+  progress              LessonProgress[]
+  achievements          UserAchievement[]
+  quizAttempts          QuizAttempt[]
+  notes                 Note[]
+  bookmarks             Bookmark[]
+  taughtCourses        Course[]    @relation("CourseInstructor")
+  writtenReviews       Review[]    @relation("UserReviews")
 }
 
 enum Role {
@@ -94,7 +97,7 @@ model Course {
   updatedAt   DateTime      @updatedAt
 
   instructorId String
-  instructor   User          @relation(fields: [instructorId], references: [id])
+  instructor   User         @relation("CourseInstructor", fields: [instructorId], references: [id])
 
   modules     Module[]
   enrollments Enrollment[]
@@ -335,7 +338,7 @@ enum EnrollmentStatus {
 model Review {
   id        String   @id @default(cuid())
   userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user      User     @relation("UserReviews", fields: [userId], references: [id], onDelete: Cascade)
   courseId  String
   course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
   rating    Int

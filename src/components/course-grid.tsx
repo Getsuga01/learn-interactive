@@ -2,11 +2,11 @@
 
 import * as React from "react";
 import { motion } from "framer-motion";
-import { CourseCard } from "./course-card";
+import { CourseCard, type Course } from "./course-card";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const sampleCourses = [
+const sampleCourses: Course[] = [
   {
     id: "1",
     title: "React Three Fiber Masterclass",

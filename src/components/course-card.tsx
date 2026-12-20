@@ -9,23 +9,25 @@ import { Progress } from "@/components/ui/progress";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { cn, formatDuration } from "@/lib/utils";
 
+export interface Course {
+  id: string;
+  title: string;
+  shortDesc: string;
+  instructor: { name: string; avatar?: string };
+  thumbnail?: string;
+  level: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
+  duration: number;
+  lessons: number;
+  students: number;
+  rating: number;
+  price?: number;
+  category: string;
+  tags: string[];
+  progress: number;
+}
+
 interface CourseCardProps {
-  course: {
-    id: string;
-    title: string;
-    shortDesc: string;
-    instructor: { name: string; avatar?: string };
-    thumbnail?: string;
-    level: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
-    duration: number;
-    lessons: number;
-    students: number;
-    rating: number;
-    price?: number;
-    category: string;
-    tags: string[];
-    progress: number;
-  };
+  course: Course;
 }
 
 const levelStyles = {
