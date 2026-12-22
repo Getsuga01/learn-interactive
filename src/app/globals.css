@@ -144,6 +144,15 @@
   .badge-success { @apply badge bg-success/10 text-success; }
   .badge-warning { @apply badge bg-warning/10 text-warning; }
   .badge-accent { @apply badge bg-accent/10 text-accent; }
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+  .hover-lift {
+    @apply transition-transform duration-300 hover:-translate-y-1;
+  }
+  .hover-scale {
+    @apply transition-transform duration-200 hover:scale-105;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

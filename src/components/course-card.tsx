@@ -40,7 +40,12 @@ export function CourseCard({ course }: CourseCardProps) {
   const levelInfo = levelStyles[course.level];
 
   return (
-    <Card className="group relative overflow-hidden h-full flex flex-col">
+    <Card
+      className={cn(
+        "group relative overflow-hidden h-full flex flex-col",
+        "border-2 border-border hover:border-primary/50 transition-colors duration-300 focus-ring"
+      )}
+    >
       <div className="relative aspect-video overflow-hidden rounded-xl mb-4">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10" />
         {course.thumbnail ? (
@@ -55,22 +60,22 @@ export function CourseCard({ course }: CourseCardProps) {
           </div>
         )}
         <div className="absolute top-3 left-3 flex gap-1.5">
-          <span className={cn("badge", levelInfo.className)}>{levelInfo.label}</span>
+          <span className={cn("badge", levelInfo.className, "border border-white/50")}>{levelInfo.label}</span>
         </div>
         <div className="absolute top-3 right-3">
           {course.price && course.price > 0 ? (
-            <span className="badge badge-primary">${course.price}</span>
+            <span className="badge badge-primary border border-white/50">${course.price}</span>
           ) : (
-            <span className="badge badge-success">Free</span>
+            <span className="badge badge-success border border-white/50">Free</span>
           )}
         </div>
         <motion.div
-          className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
           initial={{ scale: 0.9 }}
           animate={{ scale: 1 }}
         >
           <motion.button
-            className="btn btn-primary btn-lg glass"
+            className={cn("btn btn-primary btn-lg glass focus-ring", "border-2 border-white/20 hover:border-white")}
             whileTap={{ scale: 0.95 }}
             whileHover={{ scale: 1.05 }}
           >
@@ -82,7 +87,7 @@ export function CourseCard({ course }: CourseCardProps) {
 
       <div className="flex-1 flex flex-col">
         <div className="flex items-center gap-2 mb-3">
-          <span className="badge badge-primary">{course.category}</span>
+          <span className={cn("badge badge-primary", "border border-primary/30")}>{course.category}</span>
           <div className="flex items-center gap-1 text-body-sm text-muted-foreground">
             <Star className="h-3.5 w-3.5 text-warning fill-current" />
             <span>{course.rating}</span>
@@ -90,7 +95,7 @@ export function CourseCard({ course }: CourseCardProps) {
           </div>
         </div>
 
-        <h3 className="text-heading-sm font-semibold mb-2 group-hover:text-primary transition-colors line-clamp-1">
+        <h3 className="text-heading-sm font-semibold mb-2 group-hover:text-primary transition-colors duration-200 line-clamp-1">
           {course.title}
         </h3>
 
@@ -100,12 +105,18 @@ export function CourseCard({ course }: CourseCardProps) {
 
         <div className="flex flex-wrap gap-1.5 mb-4">
           {course.tags.slice(0, 3).map((tag) => (
-            <span key={tag} className="px-2 py-0.5 text-caption bg-secondary text-secondary-foreground rounded">
+            <span
+              key={tag}
+              className={cn(
+                "px-2 py-0.5 text-caption bg-secondary text-secondary-foreground rounded border border-border/50",
+                "hover:bg-primary/10 hover:text-primary transition-colors duration-200"
+              )}
+            >
               {tag}
             </span>
           ))}
           {course.tags.length > 3 && (
-            <span className="px-2 py-0.5 text-caption bg-secondary text-secondary-foreground rounded">
+            <span className="px-2 py-0.5 text-caption bg-secondary text-secondary-foreground rounded border border-border/50">
               +{course.tags.length - 3}
             </span>
           )}
@@ -133,7 +144,7 @@ export function CourseCard({ course }: CourseCardProps) {
         )}
 
         <div className="flex items-center gap-3 pt-4 border-t border-border/50 mt-auto">
-          <Avatar className="h-8 w-8">
+          <Avatar className="h-8 w-8 border-2 border-border">
             <AvatarImage src={course.instructor.avatar} alt={course.instructor.name} />
             <AvatarFallback>{course.instructor.name.split(" ").map(n => n[0]).join("")}</AvatarFallback>
           </Avatar>
@@ -142,7 +153,11 @@ export function CourseCard({ course }: CourseCardProps) {
       </div>
 
       <CardFooter className="pt-0 border-t border-border/50">
-        <Button className="w-full" variant={course.price && course.price > 0 ? "default" : "success"} asChild>
+        <Button
+          className={cn("w-full focus-ring", "border-2 border-primary hover:bg-primary hover:text-primary-foreground")}
+          variant={course.price && course.price > 0 ? "default" : "success"}
+          asChild
+        >
           <a href={`/courses/${course.id}`}>
             {course.progress > 0 ? "Continue Learning" : "Start Course"}
           </a>

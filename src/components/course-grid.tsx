@@ -2,9 +2,11 @@
 
 import * as React from "react";
 import { motion } from "framer-motion";
+import { useRef } from "react";
 import { CourseCard, type Course } from "./course-card";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useStaggerReveal, useRevealOnMount } from "@/lib/gsap";
 
 const sampleCourses: Course[] = [
   {
@@ -106,16 +108,31 @@ const sampleCourses: Course[] = [
 ];
 
 export function CourseGrid() {
+  const gridRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLHeadingElement>(null);
+
+  const { refs: cardRefs } = useStaggerReveal(sampleCourses.length, {
+    duration: 0.5,
+    stagger: 0.06,
+    ease: "back.out(1.4)",
+    y: 16,
+    opacity: 0,
+    useScrollTrigger: true,
+    container: gridRef,
+  });
+
+  useRevealOnMount(headerRef, {
+    duration: 0.6,
+    delay: 0.1,
+    ease: "back.out(1.4)",
+    y: 20,
+    opacity: 0,
+  });
+
   return (
     <section id="courses" className="section">
       <div className="container-custom">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12"
-        >
+        <div ref={headerRef} className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
           <div>
             <h2 className="text-display-md font-display font-bold mb-2">Explore Courses</h2>
             <p className="text-body-lg text-muted-foreground">Hand-crafted by industry experts. Updated for 2024.</p>
@@ -133,19 +150,21 @@ export function CourseGrid() {
               <a href="/courses">View All →</a>
             </Button>
           </div>
-        </motion.div>
+        </div>
 
         <div
+          ref={gridRef}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
           role="list"
           aria-label="Course catalog"
         >
           {sampleCourses.map((course, index) => (
             <motion.article
+              ref={(el) => {
+                cardRefs.current[index] = el as HTMLElement | null;
+              }}
               key={course.id}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.08, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="opacity-0"
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
             >
